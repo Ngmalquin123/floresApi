@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proyecto Maching Learning</title>
     <!--Implementamos CSS-->
-    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="../static/styles/style.css">
 </head>
 <body>
     <!--Cotenedor de formulario-->
@@ -15,16 +15,23 @@
         <form action="/predict" method="post">
 
            <input type="number" name="atributo1" id="atributo1" placeholder="Ingrese el tamaño del sepalo" required step="any">
-           <input type="number" name="atributo2" id="atributo2" placeholder="Ingrese la ancgura del sepalo" required step="any">
+           <input type="number" name="atributo2" id="atributo2" placeholder="Ingrese la anchura del sepalo" required step="any">
            <input type="number" name="atributo3" id="atributo3" placeholder="Ingrese el tamaño del petalo"  required step="any">
            <input type="number" name="atributo4" id="atributo4" placeholder="Ingrese la anchura del petalo" required step="any">
            <!--implementamos un botón-->
            <button type="submit">Predecir</button>
         </form>
            <!--Implementamos el resultado de la predicción-->
+           {% if resultado  != None %}
            <div class="resultado">
             <h3>Resultado</h3>
+            <p>
+                Predicción: {{resultado}}
+                <br>
+                Mensaje: {{mensaje}}
+            </p>
            </div>
+           {% endif %}
     </div>
    
 </body>
