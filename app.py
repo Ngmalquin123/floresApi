@@ -2,6 +2,7 @@
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 
 import pickle
 import numpy as np
@@ -17,6 +18,9 @@ with open("models/scaler.pkl", "rb") as f:
 # Creamos la API
 
 app = FastAPI()
+
+#Crear enllace a la carpeta de archivos estáticos
+app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Creamos el template que se va ejecutar cuando levantemos el servicio y entremos al backend
 templates = Jinja2Templates(directory="templates")
@@ -44,7 +48,7 @@ def predecir(
     atributo4: float = Form(...),
 ):
     # convertimos los datos a un arreglo unidimensional
-    datos = np.array([atributo1, atributo2, atributo3, atributo4])
+    datos = np.array([[atributo1, atributo2, atributo3, atributo4]])
     # Escalamos los nuevos datos
     datos_estandarizados = scaler.transform(datos)
     # Realizamos la predicción del modelo de aprendizaje
@@ -64,7 +68,7 @@ def predecir(
         mensaje = (
             "La predicción con los datos ingresados corresponde a la flor Virginica"
         )
-    return templates.TemplatesResponse(
+    return templates.TemplateResponse(
         request=request,
         name="index.html", 
         context={"request": request, "resultado": resultado, "mensaje": mensaje}
